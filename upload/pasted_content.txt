@@ -1,0 +1,292 @@
+Let me read the current file first, then add the live tracking section cleanly.
+
+Now insert the live tracking HTML section before the footer:
+
+Now add the live simulation JavaScript before the closing `</script>`:
+
+Here's everything that's in the updated page, plus your master prompt.
+
+---
+
+## Live Tracking Section — What's Built
+
+**Fleet Risk Table** — 8 assets ranked by failure probability. Each row has a status dot (pulsing red for CRITICAL), asset name + location, animated risk bar with percentage, RUL (Remaining Useful Life), estimated cost exposure, and live temperature reading. Risk scores auto-jitter every 15 seconds and re-sort the table.
+
+**Motor #4 Live Sensor Panel** — Three real-time sparkline charts for Vibration (mm/s), Temperature (°C), and Current Draw (A). Values update every 2 seconds with slight drift simulation. Anomaly labels show when readings exceed baseline.
+
+**Live Alert Feed** — 4 alerts with severity color bars, asset name, plain-English message (SHAP-style), probability, and cost exposure.
+
+**KPI Strip** — $420K cost avoided, 88% model accuracy, 4.2d avg time to first alert, 67% alert-to-action rate — all PRD target metrics.
+
+---
+
+## Master Creation Prompt
+
+```
+========================================================
+PREDICTIQ — MASTER LANDING PAGE CREATION PROMPT v1.0
+========================================================
+
+PROJECT IDENTITY
+────────────────
+Name: PredictIQ
+Type: B2B SaaS · AI-Powered Predictive Analytics Platform
+Tagline: "Don't Just See Data. See the Future Cost."
+Core Value Prop: Tells businesses not what happened — but what
+is ABOUT to happen, and precisely how much it will cost if
+they do nothing.
+MVP: Machine Health Monitor (Manufacturing vertical)
+Goal: Recruit 5 Design Partners (free 6 months) before full build
+Stack: Next.js 14 · Tailwind CSS · Framer Motion · TypeScript
+
+
+DESIGN SYSTEM
+────────────────
+Background:      #060608  (deep black)
+Surface:         #0b0b0f / #101016
+Primary accent:  #7F00FF  (ultraviolet)
+Accent mid:      #9B30FF
+Accent light:    #C084FC
+Accent pale:     #E9D5FF
+Text primary:    #FFFACD  (lemon chiffon)
+Text secondary:  #FFF176
+Text saturated:  #F9E03B
+Success:         #22c55e  (green)
+Warning:         #f97316  (orange)
+Danger:          #ef4444  (red)
+Muted text:      #8888a8
+Border:          rgba(127,0,255,0.18)
+
+Display font:    Outfit 900/800/700 · letter-spacing -0.04em
+Mono font:       JetBrains Mono · for all data/code/labels
+
+Global effects:  SVG noise texture overlay (opacity 0.03)
+                 Grid background 60px × 60px UV lines (opacity 0.04)
+                 Radial UV glow behind hero sphere
+                 Glass cards: backdrop-filter blur(20px) + border
+
+
+10 SECTIONS — FULL SPEC
+────────────────────────
+
+[1] NAV (fixed, blur)
+• Logo: UV dot + "PredictIQ" in lemon chiffon, font-weight 900
+• Links: Modules · Platform · How It Works · Pricing
+• CTA button: UV background, lemon text, "Apply as Partner"
+• Background: rgba(6,6,8,0.75) + backdrop-filter blur(20px)
+• Bottom border: 1px solid rgba(127,0,255,0.18)
+
+[2] HERO
+• Badge: green pulse dot + "MVP · Machine Health Monitor — Now
+  Recruiting Design Partners"
+• H1 line 1 (lemon): "Don't Just See Data."
+• H1 line 2 (UV→lemon gradient): "See the Future Cost."
+• Sub: "PredictIQ turns historical data into dollar-specific,
+  time-specific warnings before problems occur."
+• CTAs: [Apply as Design Partner] primary UV · [View Modules] ghost
+• Trust row: 4 avatar circles + "5 spots available · Free 6 months"
+• Right visual: Animated SVG data sphere with:
+    - radialGradient #BF7FFF → #7F00FF → #1A003A
+    - 2 elliptical orbit rings (CSS spin-slow + spin-reverse)
+    - 7 animated node circles (pulsing r values)
+    - Connection lines between nodes (opacity 0.22)
+    - PREDICT IQ text label center
+  Floating glass card 1 (CRITICAL, red border, float-a keyframe):
+    "Motor #4 — Press Line B · 90% Failure · $180,000 risk"
+    + animated risk bar fill (0→90% on load)
+  Floating glass card 2 (green, float-b keyframe):
+    "Cumulative ROI · 90 Days · $420K · 3.2× downtime reduction"
+
+[3] STATS BAR (count-up on scroll entry)
+• $260K/hr — avg unplanned downtime cost (ARC Advisory Group)
+• $1.75T — retail stockout losses annually (IHL Group)
+• 85% — model accuracy target per vertical (PRD target)
+• Top gradient line: transparent → UV → lemon-sat → transparent
+
+[4] PLATFORM MODULES (5-column grid)
+Each card: icon (Lucide SVG) · module name · vertical · ACV range
+All cards: hover UV glow + translateY(-6px) + top border reveal
+
+1. Inventory Intelligence · Retail & E-commerce · $18K–$36K ACV
+2. Machine Health Monitor · Manufacturing · $30K–$120K ACV
+   → Tag as "MVP" · use green icon color scheme
+3. Credit Risk Radar · Financial Services · $24K–$60K ACV
+4. Revenue Signal · B2B Sales & Marketing · $12K–$30K ACV
+5. Harvest Intelligence · AgTech · $15K–$40K ACV
+
+[5] FEATURES (3-column grid with one 2-col span card)
+Card A (spans 2 cols) — Machine Health Monitor:
+  Left: icon + title + desc (LSTM, Isolation Forest, RUL, CMMS
+  work order auto-create) + "MVP Available Now" green tag
+  Right: Live equipment risk dashboard mockup showing:
+    Motor #4: 90% red bar
+    Pump #11: 62% orange bar
+    Press #2: 28% green bar
+    Bearing A: 14% green bar
+    Footer: "updated: 4s ago · ● live"
+
+Card B — ROI Measurement Dashboard:
+  Tracks cumulative cost avoided · "$420K in 90 days" example
+  Tags: Cost Avoided · Precision/Recall · Alert-to-Action Rate
+
+Card C — SHAP Explainability Layer:
+  Every alert = top 3 plain-English driving factors
+  Confidence gate: predictions suppressed below 65%
+  Tags: SHAP Values · Factor Labels · 65% Confidence Gate
+
+Card D — Multi-Channel Alert System:
+  CRITICAL: In-App + Email + Slack + SMS immediately
+  MEDIUM: Daily digest queue
+  Tag: "Alert within 15 min of anomaly"
+
+[6] HOW IT WORKS (3 steps, connector gradient line)
+Connecting line: absolute positioned, top:52px,
+  gradient UV → lemon-sat, opacity 0.3
+
+Step 01 — Connect:
+  CSV upload · MQTT · Modbus TCP · OPC-UA · REST API
+  "PredictIQ scores data quality. Predictions gate at 70%"
+  Pill: "< 15 min setup"
+  Tags: MQTT · Modbus TCP · OPC-UA · CSV · REST API
+
+Step 02 — Predict:
+  AutoML pipeline · LSTM + Isolation Forest per asset
+  Risk score 0–100% · RUL forecast · confidence interval
+  Pill: ">85% accuracy target"
+  Tags: AutoML · LSTM · Isolation Forest · RUL Model · SHAP
+
+Step 03 — Act:
+  "Motor #4: 90% failure probability within 72 hours.
+  Estimated downtime cost: $180,000. Inspect thermal
+  overload sensor by Thursday."
+  ROI dashboard tracks every dollar saved
+  Pill: "Dollar-quantified alerts"
+  Tags: Slack · Email · SMS · In-App · Webhook
+
+[7] LIVE MACHINE TRACKING (fully interactive, simulated live)
+Header: green pulse pill "LIVE · Updating every 15 seconds"
+Meta row: total assets · last scan timer · active alerts · cost at risk
+
+Fleet Risk Table (2/3 width):
+  Columns: status dot · Asset name/location · Risk bar + % ·
+           RUL · Est. Cost · Temperature
+  8 assets sorted by risk (auto-resort every 15s):
+    Motor #4 / Press Line B — 90% CRITICAL (red pulse)
+    Pump #11 / Cooling Station — 62% WARNING (orange)
+    Compressor 3 / Bay A — 41% WARNING
+    Press #2 / Line C — 28% NORMAL
+    Conveyor B / Assembly — 18% NORMAL
+    Motor #7 / Press Line A — 11% NORMAL
+    Bearing C9 / Shaft Assembly — 7% NORMAL
+    Fan Unit 2 / HVAC Bay — 3% IDLE (gray)
+
+Sensor Panel (1/3 width) — Motor #4 live data:
+  3 sensor blocks: Vibration / Temperature / Current Draw
+  Each block: live numeric value (updates every 2s with drift)
+  + delta vs baseline label + SVG sparkline polyline + area fill
+  Vibration: red (#ef4444) · Temperature: orange · Current: lemon
+
+Live Alert Feed (full width):
+  4 rows: severity bar · asset + message · probability · cost
+  feed-slide animation on render
+
+KPI Strip (4 cards):
+  $420K cost avoided · 88% model accuracy ·
+  4.2d avg time to first alert · 67% alert-to-action rate
+
+JS engine:
+  Fleet table re-renders every 15s with risk jitter + re-sort
+  Sensor values update every 2s with Math.random() drift
+  Last scan counter ticks every 1s, resets at 15
+  Sparklines use SVG polyline + polygon fill with gradient
+
+[8] PRICING (3-column, Growth highlighted)
+Starter — $799/mo
+  SMB · 1–2 sites · 20 assets · Email alerts ·
+  3 integrations · 90-day history
+
+Growth — $2,499/mo (FEATURED — UV border + glow)
+  Mid-market · 200 assets · Slack + SMS + Email ·
+  All integrations · ROI Dashboard · SHAP Explainability ·
+  Model accuracy scorecard
+
+Enterprise — Custom ($5K–$15K+/mo)
+  Unlimited assets · Dedicated tuning · SOC 2 BAA ·
+  SLA · Custom integrations · GDPR · Dedicated CSM
+
+[9] DESIGN PARTNER CTA (2-column)
+Left:
+  Lemon-sat pill: "5 DESIGN PARTNER SPOTS — 0 COST"
+  H2: "Build the Future With Us."
+  Desc: full Growth access free 6 months + roadmap input
+        + published ROI case study at GA
+  4 perks with green checkmarks
+  CTA: lemon-sat button "Apply Now — 5 Spots Available"
+  Note: "No credit card · AES-256 · GDPR · Cancel anytime"
+
+Right — Application Form:
+  Fields: Company · Name · Work Email ·
+          Role (select: Plant Manager / VP Ops / CFO / CTO) ·
+          Asset Count (select: 1-20 / 21-100 / 100-500 / 500+) ·
+          Biggest Pain Point (text)
+  Submit: UV gradient button → success state turns green
+
+[10] FOOTER (4-column)
+Brand: UV dot logo + value prop copy
+Cols: Modules · Company · Legal & Security
+Bottom: "© 2025 PredictIQ · Confidential v1.0" +
+        "AES-256 · TLS 1.3 · GDPR Ready" badge
+
+
+ANIMATIONS SPEC
+────────────────
+Scroll reveal:    IntersectionObserver threshold 0.1 · reveal
+                  keyframe (opacity 0→1, translateY 30→0)
+                  · staggered delay i%5 × 0.1s
+Count-up:         IntersectionObserver threshold 0.5 ·
+                  cubic ease-out over 1800ms · toFixed per target
+Hero entrance:    fade-up 0.8s with delays 0s/0.1s/0.2s/0.3s/0.4s
+Sphere orbits:    spin-slow 18s / spin-reverse 24s (CSS animation)
+Node pulse:       SVG animate attributeName="r" values="4;7;4"
+                  individual dur 1.6s–3.8s
+Floating cards:   float-a/float-b keyframes translateY + rotate
+                  6s / 7s infinite ease-in-out
+Sphere breathe:   scale 1→1.1, opacity 0.6→1, 4s ease-in-out
+Risk bar fill:    keyframe 0→width% over 2s, delay 1s
+Card hover:       translateY(-5 to -6px) + UV border + UV glow
+                  shadow 0.3s transition
+Sparkline:        SVG polyline + polygon area fill, updates 2s
+Live feed:        feed-slide: translateX(-8→0) + opacity 0→1
+
+
+NON-FUNCTIONAL REQUIREMENTS
+────────────────────────────
+• AES-256 at rest · TLS 1.3 in transit
+• SOC 2 Type II (planned) · GDPR compliant
+• 99.9% uptime SLA
+• <15 min alert latency after anomaly ingestion
+• First alert target: <7 days from onboarding
+• Confidence gate: suppress predictions below 65%
+• Multi-tenant: complete data isolation per customer
+• Every prediction: minimum 3 SHAP plain-English factors
+
+INTEGRATIONS TO SHOW
+────────────────────
+Manufacturing: OSIsoft PI · SAP PM · Maximo · MQTT · OPC-UA
+Retail:        Shopify · WooCommerce · NetSuite · Amazon
+Fintech:       Plaid · Salesforce FSC · nCino · Credit Bureaus
+Sales:         Salesforce · HubSpot · Bombora · G2 Intent
+AgTech:        Sentinel-2 · Davis Instruments · CME Group
+
+PRD REFERENCES (cite accuracy)
+────────────────────────────────
+$260K/hr stat source: ARC Advisory Group
+$1.75T retail stat source: IHL Group
+Model accuracy target: >85% precision per vertical
+Confidence minimum: 65% (fixed for MVP, configurable Phase 2)
+Alert latency SLA: <15 minutes from anomalous data
+Data retention: sensor 90 days · model 2 years · alerts lifetime
+Roadmap: Phase 0 (Wks 1-6 validate) → Phase 1 (Wks 7-18 MVP)
+         → Phase 2 (Wks 19-32 depth) → Phase 3 (Wks 33-52 expand)
+========================================================
+```
